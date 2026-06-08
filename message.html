@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cherry Message</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:#111827;
+  font-family:'DotGothic16','Press Start 2P',cursive;
+  color:white;
+  overflow-x:hidden;
+  overflow-y:auto;
+}
+
+/* 開場畫面 */
+.center{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:40px 20px;
+  box-sizing:border-box;
+}
+
+/* 打字效果 */
+.typewriter{
+  font-size:16px;
+  white-space:nowrap;
+  overflow:hidden;
+  border-right:3px solid white;
+  width:0;
+  max-width:100%;
+  animation:typing 3s steps(25) forwards, blink 0.6s infinite;
+}
+
+@keyframes typing{
+  from{ width:0 }
+  to{ width:25ch }
+}
+
+@keyframes blink{
+  50%{ border-color:transparent }
+}
+
+/* 按鈕 */
+button{
+  margin-top:30px;
+  padding:12px 20px;
+  font-family:'DotGothic16','Press Start 2P',cursive;
+  background:#ff77c8;
+  border:none;
+  color:white;
+  cursor:pointer;
+  display:none;
+  border-radius:8px;
+}
+
+/* 訊息框：已修正上緣與第一行被切掉問題 */
+.message-box{
+  display:none;
+  width:calc(100% - 40px);
+  max-width:850px;
+  margin:40px auto 80px auto;
+  background:#1f2937;
+  border:5px solid #ff77c8;
+  padding:34px 24px 28px 24px;
+  line-height:2;
+  font-size:17px;
+  border-radius:16px;
+  box-sizing:border-box;
+}
+
+.message-box p{
+  margin:0 0 24px 0;
+}
+
+.message-box p:last-child{
+  margin-bottom:0;
+}
+
+.hidden{
+  display:none !important;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="intro" class="center">
+
+  <div id="text" class="typewriter">
+    WHAT I WANT TO SAY IS...
+  </div>
+
+  <button id="btn">CLICK TO CONTINUE</button>
+
+</div>
+
+<div id="msg" class="message-box">
+
+<p>我第一次感受到ai的驚奇！！我這個小白！！居然做出這東西欸！！！太驚人了，簡直是電腦白癡演變史！</p>
+
+<p>生日快樂！ 搬回高雄明顯的感受到對你來說是非常正確的發展與決定，真心恭喜恭喜恭喜你！雖然現在聚少離多，但隨時都能搭上話這點也是非常令人安心！彼此就各自努力吧！但你一向的有目標&行動力，可能我比較需要努力 XD</p>
+
+<p>泰國才2年前怎麼感覺已向6年前，出國麻煩約的話我們來約個進香團之旅吧！一直很想去南投地母廟或是白沙屯媽祖耶！以一年為目標看約不約的成XD 認識滿15年的我們年度之約變進香團了！好與時俱進喔哈哈哈</p>
+
+<p>總之生日快樂啦！早日開店我要早日去玩（趁我還在寶拉高鐵不用錢嘻嘻）祝你生活一切豐盛美滿！拜ㄅㄨ！</p>
+
+</div>
+
+<script>
+
+const btn = document.getElementById("btn");
+const intro = document.getElementById("intro");
+const msg = document.getElementById("msg");
+
+setTimeout(()=>{
+  btn.style.display="inline-block";
+},3200);
+
+btn.addEventListener("click",()=>{
+  intro.style.display="none";
+  msg.style.display="block";
+  window.scrollTo(0,0);
+});
+
+</script>
+
+</body>
+</html>
